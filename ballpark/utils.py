@@ -2,9 +2,13 @@
 
 
 import builtins
-import collections
 import functools
 import math
+
+try:
+    from collections.abc import Iterable
+except ImportError:  # Python 2
+    from collections import Iterable
 
 
 def isnan(value):
@@ -82,7 +86,7 @@ def repel(value):
 def unwrap(fn):
     @functools.wraps(fn)
     def unwrapped_function(values, *vargs, **kwargs):
-        scalar = not isinstance(values, collections.Iterable)
+        scalar = not isinstance(values, Iterable)
 
         if scalar:
             values = [values]
