@@ -124,7 +124,7 @@ def business(values, precision=3, prefix=True, prefixes=SI, statistic=median, de
 
     reference = statistic(values)
 
-    if not reference:
+    if isnan(reference):
         return upcast([''] * len(values), values)
 
     exponent = order(reference)
